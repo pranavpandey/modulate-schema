@@ -16,7 +16,7 @@ The blueprint below outlines all supported keys, data types, allowed enumeration
 
 ```json
 {
-  "version": "string (e.g., 1.1.0)",
+  "version": "1.1.0",
   "metadata": {
     "name": "string",
     "author": "string",
@@ -24,183 +24,13 @@ The blueprint below outlines all supported keys, data types, allowed enumeration
     "pack_id": "string",
     "description": "string"
   },
-  "groovebox": {
-    "enabled": "boolean",
-    "bpm": "float (40.0 to 240.0)",
-    "swing": "float (0.0 to 0.75)",
-    "playback_mode": "string (pattern|chain)",
-    "current_pattern": "string",
-    "song_chain": ["array of pattern_keys (max 64)"],
-    "arp": {
-      "enabled": "boolean",
-      "mode": "string (up|down|up_down|down_up|random)",
-      "rate": "string (1/4|1/4t|1/8|1/8t|1/16|1/16t|1/32)",
-      "octaves": "integer (1 to 4)",
-      "gate": "float (0.1 to 1.0)",
-      "latch": "boolean"
-    },
-    "scale": {
-      "enabled": "boolean",
-      "root_note": "string (C|C#|D|D#|E|F|F#|G|G#|A|A#|B)",
-      "scale_type": "string (chromatic|major|minor|dorian|phrygian|lydian|mixolydian|locrian|pentatonic|harmonic_minor|melodic_minor|blues)"
-    },
-    "synths": {
-      "voice_key": {
-        "name": "string",
-        "sample_formula": "string",
-        "block_formula": "string",
-        "polyphony": "integer (1 to 16)",
-        "attack": "float (0.001 to 5.0 seconds)",
-        "decay": "float (0.001 to 5.0 seconds)",
-        "sustain": "float (0.0 to 1.0)",
-        "release": "float (0.001 to 8.0 seconds)",
-        "env_curve": "string (exponential|linear|logarithmic)",
-        "unison_voices": "integer (1 to 8)",
-        "unison_detune": "float (0.0 to 100.0 cents)",
-        "arp": {
-          "enabled": "boolean",
-          "mode": "string (up|down|up_down|down_up|random)",
-          "rate": "string (1/4|1/4t|1/8|1/8t|1/16|1/16t|1/32)",
-          "octaves": "integer (1 to 4)",
-          "gate": "float (0.1 to 1.0)",
-          "latch": "boolean"
-        },
-        "sample_slot": {
-          "sample_path": "string",
-          "start_point": "float (0.0 to 1.0)",
-          "end_point": "float (0.0 to 1.0)",
-          "loop_enabled": "boolean",
-          "root_note": "float (0.0 to 127.0)",
-          "play_mode": "string (sample|slice|granular)",
-          "slice_count": "integer (1 to 64)",
-          "grain_size_ms": "float (1.0 to 500.0)",
-          "grain_density": "float (0.1 to 4.0)",
-          "grain_spray": "float (0.0 to 1.0)"
-        }
-      }
-    },
-    "patterns": {
-      "pattern_key": {
-        "name": "string",
-        "length_steps": "integer (1 to 128)",
-        "time_sig_numerator": "integer (1 to 32)",
-        "time_sig_denominator": "integer (1 to 32)",
-        "is_fill_pattern": "boolean",
-        "alt_pattern_key": "string",
-        "tracks": {
-          "track_key": {
-            "name": "string",
-            "mute": "boolean",
-            "solo": "boolean",
-            "volume": "float (0.0 to 2.0)",
-            "pan": "float (-1.0 to 1.0)",
-            "fx_send": "float (0.0 to 1.0)",
-            "delay_send": "float (0.0 to 1.0)",
-            "reverb_send": "float (0.0 to 1.0)",
-            "filter_cutoff": "float (20.0 to 20000.0 Hz)",
-            "filter_type": "string (off|lowpass|highpass|bandpass|notch)",
-            "track_length_steps": "integer (1 to 128)",
-            "clock_divider": "float (0.125 to 4.0)",
-            "swing_offset": "float (-0.25 to 0.25)",
-            "playback_direction": "string (forward|reverse|ping_pong|random)",
-            "sidechain_source_track": "string",
-            "arp": {
-              "enabled": "boolean",
-              "mode": "string (up|down|up_down|down_up|random)",
-              "rate": "string (1/4|1/4t|1/8|1/8t|1/16|1/16t|1/32)",
-              "octaves": "integer (1 to 4)",
-              "gate": "float (0.1 to 1.0)",
-              "latch": "boolean"
-            },
-            "euclidean": {
-              "enabled": "boolean",
-              "pulses": "integer (0 to 128)",
-              "steps": "integer (1 to 128)",
-              "rotation": "integer (-64 to 64)"
-            },
-            "scale": {
-              "enabled": "boolean",
-              "root_note": "string (C|C#|D|D#|E|F|F#|G|G#|A|A#|B)",
-              "scale_type": "string (chromatic|major|minor|dorian|phrygian|lydian|mixolydian|locrian|pentatonic|harmonic_minor|melodic_minor|blues)"
-            },
-            "steps": [
-              {
-                "step": "integer (0 to track_length_steps - 1)",
-                "active": "boolean",
-                "note": "string (e.g., C4)",
-                "notes": ["array of polyphonic note strings"],
-                "gate": "float (0.01 to 1.0)",
-                "velocity": "float (0.0 to 1.0)",
-                "pitch_bend": "float (-1.0 to 1.0)",
-                "ratchet": "integer (1 to 8)",
-                "probability": "float (0.0 to 1.0)",
-                "micro_timing": "float (-0.5 to 0.5)",
-                "trig_condition": "string (always|1:2|2:2|1:4|fill|not_fill)",
-                "lfo_phase_lock": "float (-1.0 to 1.0)",
-                "lfo_speed_lock": "float (-1.0 to 100.0)",
-                "slice_index": "integer (-1 to 63)",
-                "locks": { "K1..K8": "float (-100.0 to 100.0)" }
-              }
-            ]
-          }
-        }
-      }
-    }
-  },
-  "master_fx": {
-    "master_volume": "float (0.0 to 2.0)",
-    "master_filter_cutoff": "float (20.0 to 20000.0 Hz)",
-    "delay_send_level": "float (0.0 to 1.0)",
-    "reverb_send_level": "float (0.0 to 1.0)"
-  },
-  "dsp": {
-    "block_formula": "string (pre-computation script executed once per buffer block)",
-    "sample_formula": "string (evaluated per sample; returns float signal)",
-    "buffer_size": "integer (16 to 4096)",
-    "oversampling": "integer (1 to 16)"
-  },
-  "controls": [
-    {
-      "id": "string (K1 to K8)",
-      "label": "string",
-      "default": "float (-100.0 to 100.0)",
-      "min": "float (-100.0 to 100.0)",
-      "max": "float (-100.0 to 100.0)",
-      "step": "float (0.001 to 10.0)",
-      "is_bipolar": "boolean"
-    }
-  ],
-  "macros": [
-    {
-      "id": "string (M1 to M8)",
-      "label": "string",
-      "value": "float (0.0 to 1.0)",
-      "targets": [
-        {
-          "target_param_id": "string (K1 to K8)",
-          "min_val": "float (-100.0 to 100.0)",
-          "max_val": "float (-100.0 to 100.0)"
-        }
-      ]
-    }
-  ],
-  "bindings": [
-    {
-      "symbol": "string (mod_wheel|env|pitch|lfo_sine|lfo_tri|lfo_saw|lfo_sqr)",
-      "target_param_id": "string (K1 to K8)",
-      "min": "float (-100.0 to 100.0)",
-      "max": "float (-100.0 to 100.0)"
-    }
-  ],
-  "ui": {
-    "theme_mode": "auto|dark|light",
-    "background_color": "#RRGGBB",
-    "surface_color": "#RRGGBB",
-    "accent_color": "#RRGGBB",
-    "text_primary_color": "#RRGGBB",
-    "text_secondary_color": "#RRGGBB",
-    "error_color": "#RRGGBB"
-  }
+  "groovebox": { "...": "see Groovebox Block below" },
+  "master_fx": { "...": "see Master FX Block below" },
+  "dsp": { "...": "see DSP Block below" },
+  "controls": ["see Controls Block below"],
+  "macros": ["see Macros Block below"],
+  "bindings": ["see Bindings Block below"],
+  "ui": { "...": "see UI Block below" }
 }
 
 ```
@@ -465,69 +295,32 @@ Defines the visual theme mode and custom color palette for the preset interface.
 
 ## Creating and Packaging
 
-Modulate supports two primary methods for distributing and importing preset packs: direct multi-preset `JSON` files (arrays) and compressed file archives (`.modpack` or `.zip`).
+For most users and creators, it is recommended to use Modulate's **built-in preset and pack creator**, which automatically structures preset fields, `pack.json` manifests, bundled audio assets (`data/`), and archive files.
+
+> Build or edit presets and packs manually using the formats below.
 
 ### Direct Pack JSON Array
 
-Multiple presets sharing a common `pack_id` can be written into a single, top-level JSON array inside a standalone file (e.g., `Professional.json`). The audio engine directly parses array-based JSON files and registers all contained presets into the host browser catalog:
+Multiple presets sharing a common `pack_id` can be written into a single, top-level JSON array inside a standalone file (e.g., `Custom Pack.json`). The audio engine directly parses array-based JSON files and registers all contained presets into the host browser catalog:
 
 ```json
 [
   {
     "version": "1.1.0",
     "metadata": {
-      "name": "Lo-Fi Tape Flutter & Wow",
-      "author": "Pranav Pandey",
-      "category": "Modulation",
-      "pack_id": "professional",
-      "description": "Simulates organic tape deck speed instability using dual-rate engine LFOs."
+      "name": "string",
+      "author": "string",
+      "category": "string",
+      "pack_id": "string",
+      "description": "string"
     },
-    "dsp": {
-      "block_formula": "targetGain := 1.0 + (K3 * 2.0) + (env * 0.5); modDepth := (lfoSine * K1 * 0.08) + (lfoTri * K2 * 0.15);",
-      "sample_formula": "tanh(x * targetGain) * (1.0 + modDepth)",
-      "buffer_size": 256,
-      "oversampling": 2
-    },
-    "controls": [
-      { "id": "K1", "label": "Flutter Depth", "default": 0.35, "min": 0.0, "max": 1.0, "step": 0.01 },
-      { "id": "K2", "label": "Wow Depth", "default": 0.50, "min": 0.0, "max": 1.0, "step": 0.01 },
-      { "id": "K3", "label": "Tape Saturation", "default": 0.40, "min": 0.0, "max": 1.0, "step": 0.01 }
-    ],
-    "ui": {
-      "background_color": "#1C130E",
-      "surface_color": "#2C1E16",
-      "accent_color": "#FF8A65",
-      "text_primary_color": "#FFF3E0",
-      "text_secondary_color": "#FFCCBC"
-    }
-  },
-  {
-    "version": "1.1.0",
-    "metadata": {
-      "name": "Quadrature Ring Modulator",
-      "author": "Pranav Pandey",
-      "category": "Modulation",
-      "pack_id": "professional",
-      "description": "Frequency shifting effect combining quadrature engine LFOs with pitch tracking."
-    },
-    "dsp": {
-      "block_formula": "carrier := 100.0 + (K1 * 2000.0) + (pitch * 300.0); mixWet := K3; phaseOff := K2 * 3.14159265;",
-      "sample_formula": "(x * (1.0 - mixWet)) + ((x * sin(6.2831853 * carrier * t + phaseOff) + x * lfoTri * (1.0 + modWheelValue)) * 0.5 * mixWet)",
-      "buffer_size": 256,
-      "oversampling": 2
-    },
-    "controls": [
-      { "id": "K1", "label": "Carrier Freq", "default": 0.30, "min": 0.0, "max": 1.0, "step": 0.01 },
-      { "id": "K2", "label": "Phase Offset", "default": 0.20, "min": 0.0, "max": 1.0, "step": 0.01 },
-      { "id": "K3", "label": "Wet Mix", "default": 0.70, "min": 0.0, "max": 1.0, "step": 0.01 }
-    ],
-    "ui": {
-      "background_color": "#120A21",
-      "surface_color": "#21123B",
-      "accent_color": "#C084FC",
-      "text_primary_color": "#FAF5FF",
-      "text_secondary_color": "#E9D5FF"
-    }
+    "groovebox": { "...": "see Groovebox Block above" },
+    "master_fx": { "...": "see Master FX Block above" },
+    "dsp": { "...": "see DSP Block above" },
+    "controls": ["see Controls Block above"],
+    "macros": ["see Macros Block above"],
+    "bindings": ["see Bindings Block above"],
+    "ui": { "...": "see UI Block above" }
   }
 ]
 
@@ -535,19 +328,21 @@ Multiple presets sharing a common `pack_id` can be written into a single, top-le
 
 ### Pack File Archives (`.modpack` / `.zip`)
 
-For larger collections, commercial packs, or assets that include artwork images, bundle files into a folder structure.
+For larger collections, commercial packs, or packs that bundle audio samples (`data/`) or artwork images, organize files into a folder structure.
 
 #### Directory Structure
 
-Organize your project directory with a `pack.json` manifest, individual preset JSON files, and cover artwork:
+Organize your project directory with a `pack.json` manifest, individual preset JSON files, optional bundled audio samples under `data/`, and cover artwork:
 
 ```text
 MyCustomPack/
 ├── pack.json               # Pack manifest file
 ├── cover.png               # Cover image artwork (PNG/JPG)
-├── 01_RobotVoice.json      # Preset 1
-├── 02_AnalogSaturator.json # Preset 2
-└── 03_BitCrusher.json      # Preset 3
+├── Preset 1.json           # Preset 1
+├── Preset 2.json           # Preset 2
+├── Preset 3.json           # Preset 3
+└── data/                   # Optional bundled audio samples referenced by presets
+    └── loop.wav
 
 ```
 
@@ -555,11 +350,11 @@ MyCustomPack/
 
 ```json
 {
-  "pack_id": "my_custom_pack",
-  "title": "My Custom Expansion Pack",
-  "vendor": "Sound Designer Studio",
+  "pack_id": "string",
+  "title": "string",
+  "vendor": "string",
   "version": "1.0.0",
-  "description": "Collection of futuristic vocal transformers and saturation models.",
+  "description": "string",
   "is_premium": true
 }
 
@@ -569,37 +364,41 @@ MyCustomPack/
 
 ## Exporting and Installing
 
-Modulate presets and packs can be deployed as standalone single-preset files, consolidated multi-preset JSON arrays, or compressed archives.
+Modulate presets and packs can be deployed as standalone single-preset files, sample-bundled `.mod/.zip` archives, consolidated multi-preset `JSON` arrays, or `.modpack/.zip` pack archives.
 
-### Single Preset Files (`.json`)
+### Single Preset Files (`.json` / `.mod` / `.zip`)
 
-Save an individual preset schema object directly into a `.json` file.
+Save an individual preset schema object directly into a `.json` file when no external audio samples are referenced.
 
-### Direct Pack JSON Arrays (`.json`)
+> When a preset references external sample files (`groovebox.synths.<voice_key>.sample_slot.sample_path`), exporting produces a compressed archive (`.mod` or `.zip`) containing the preset `.json` and bundled sample files under `data/` (with sample_path rewritten to relative bundle paths such as `data/<sample>`).
+
+### Pack JSON Arrays (`.json`)
 
 Save a JSON array containing multiple preset schema objects (sharing a common `pack_id`) directly into a single `.json` file.
 
 ### Archive Packs (`.modpack` / `.zip`)
 
-1. Select all files inside your pack folder (including `pack.json` and artwork).
+1. Select all files and folders inside your pack directory, including `pack.json`, **preset JSON files**, `data/`, and **artwork**.
 2. Compress the items directly into a standard `.zip` file.
 3. *(Optional) Change the file extension from `.zip` to `.modpack` for brand consistency.*
 
-> For archive packs, ensure `pack.json` resides at the top level of the archive rather than inside an extra nested subfolder.
+> For archive packs, ensure `pack.json` resides at the top level of the archive rather than inside an extra nested subfolder. Using the built-in preset and pack creator is recommended so `pack.json` placement, relative `data/` sample paths, and archive extensions are generated without manual packaging errors.
 
 ### Installation Directories
 
 #### Standalone Presets & Direct Pack JSON Files (`.json`)
 
-- **Windows:** `%APPDATA%\Modulate\UserPresets\`
-- **macOS:** `~/Library/Application Support/Modulate/UserPresets/`
-- **Linux:** `~/.local/share/Modulate/UserPresets/` or `$XDG_DATA_HOME/Modulate/UserPresets/`
+- **Windows:** `%APPDATA%\Modulate\Presets\`
+- **macOS:** `~/Library/Application Support/Modulate/Presets/`
+- **Linux:** `~/.local/share/Modulate/Presets/` or `$XDG_DATA_HOME/Modulate/Presets/`
 
 #### Imported Archive Packs (`.modpack` / `.zip` / unpacked folders)
 
-- **Windows:** `%APPDATA%\Modulate\ImportedPacks\`
-- **macOS:** `~/Library/Application Support/Modulate/ImportedPacks/`
-- **Linux:** `~/.local/share/Modulate/ImportedPacks/` or `$XDG_DATA_HOME/Modulate/ImportedPacks/`
+- **Windows:** `%APPDATA%\Modulate\Packs\`
+- **macOS:** `~/Library/Application Support/Modulate/Packs/`
+- **Linux:** `~/.local/share/Modulate/Packs/` or `$XDG_DATA_HOME/Modulate/Packs/`
+
+> Legacy `UserPresets` and `ImportedPacks` folders are automatically migrated into `Presets` and `Packs` when accessed.
 
 ---
 
