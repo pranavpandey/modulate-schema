@@ -1,0 +1,1276 @@
+{
+    "version": "1.1.0",
+    "metadata": {
+        "name": "Cinematic BGM",
+        "author": "Pranav Pandey",
+        "category": "Cinematic & Film",
+        "description": "Dramatic cinematic background music with heavy sub-bass braams, ostinato pizzicato/ensemble strings, brass swells, and metallic percussive chimes.",
+        "pack_id": "custom"
+    },
+    "controls": [
+        {
+            "default": 0.65,
+            "id": "K1",
+            "is_bipolar": false,
+            "label": "Drive & Saturation",
+            "max": 1.0,
+            "min": 0.0,
+            "step": 0.01
+        },
+        {
+            "default": 0.7,
+            "id": "K2",
+            "is_bipolar": false,
+            "label": "Filter Swell & Decay",
+            "max": 1.0,
+            "min": 0.0,
+            "step": 0.01
+        }
+    ],
+    "macros": [
+        {
+            "id": "M1",
+            "label": "Cinematic Intensity",
+            "value": 0.5,
+            "targets": [
+                {
+                    "target_param_id": "K1",
+                    "min_val": 0.2,
+                    "max_val": 1.0
+                },
+                {
+                    "target_param_id": "K2",
+                    "min_val": 0.3,
+                    "max_val": 0.9
+                }
+            ]
+        }
+    ],
+    "dsp": {
+        "block_formula": "",
+        "buffer_size": 512,
+        "oversampling": 1,
+        "sample_formula": "x"
+    },
+    "master_fx": {
+        "delay_send_level": 0.25,
+        "master_filter_cutoff": 20000.0,
+        "master_volume": 1.0,
+        "reverb_send_level": 0.45
+    },
+    "groovebox": {
+        "enabled": true,
+        "bpm": 90.0,
+        "swing": 0.05,
+        "playback_mode": "chain",
+        "current_pattern": "pat_verse",
+        "song_chain": [
+            "pat_verse",
+            "pat_verse",
+            "pat_chorus",
+            "pat_fill",
+            "pat_break"
+        ],
+        "arp": {
+            "enabled": false,
+            "gate": 0.5,
+            "latch": false,
+            "mode": "up",
+            "octaves": 1,
+            "rate": "1/16"
+        },
+        "scale": {
+            "enabled": false,
+            "root_note": "D",
+            "scale_type": "minor"
+        },
+        "synths": {
+            "brass_swell": {
+                "name": "Cinematic Brass",
+                "sample_formula": "saw(2 * PI * note_freq * t_step) * (1.0 - exp(-t_step * (3.0 + K2 * 20.0))) * exp(-t_step * 0.25) * (1.0 + K1 * 1.5)",
+                "block_formula": "",
+                "polyphony": 2,
+                "attack": 0.005,
+                "decay": 0.2,
+                "sustain": 0.7,
+                "release": 0.3,
+                "env_curve": "exponential",
+                "unison_voices": 1,
+                "unison_detune": 0.0
+            },
+            "metallic_chime": {
+                "name": "Tubular Chime",
+                "sample_formula": "(sin(2 * PI * note_freq * t_step) + 0.6 * sin(2 * PI * note_freq * 2.76 * t_step) * exp(-t_step * 3.0) + 0.3 * sin(2 * PI * note_freq * 5.4 * t_step) * exp(-t_step * 8.0)) * exp(-t_step * (0.5 + (1.0 - K1) * 2.0))",
+                "block_formula": "",
+                "polyphony": 2,
+                "attack": 0.005,
+                "decay": 0.2,
+                "sustain": 0.7,
+                "release": 0.3,
+                "env_curve": "exponential",
+                "unison_voices": 1,
+                "unison_detune": 0.0
+            },
+            "ostinato_strings": {
+                "name": "Ostinato Strings",
+                "sample_formula": "(saw(2 * PI * note_freq * t_step) + 0.4 * sin(4 * PI * note_freq * t_step)) * exp(-t_step * (8.0 + (1.0 - K1) * 16.0))",
+                "block_formula": "",
+                "polyphony": 4,
+                "attack": 0.005,
+                "decay": 0.2,
+                "sustain": 0.7,
+                "release": 0.3,
+                "env_curve": "exponential",
+                "unison_voices": 1,
+                "unison_detune": 0.0
+            },
+            "sub_braam": {
+                "name": "Sub Braam",
+                "sample_formula": "tanh((sin(2 * PI * note_freq * t_step + 0.8 * sin(2 * PI * 120.0 * t_step) * exp(-t_step * 40.0)) + 0.35 * saw(2 * PI * note_freq * t_step)) * (1.0 + K1 * 3.5)) * exp(-t_step * (0.8 + (1.0 - K2) * 2.5))",
+                "block_formula": "",
+                "polyphony": 1,
+                "attack": 0.005,
+                "decay": 0.2,
+                "sustain": 0.7,
+                "release": 0.3,
+                "env_curve": "exponential",
+                "unison_voices": 1,
+                "unison_detune": 0.0
+            },
+            "war_drums": {
+                "name": "War Percussion",
+                "sample_formula": "tanh(sin(2 * PI * (40 + 120 * exp(-t_step * 25)) * t_step) * (1.0 + K1 * 4.0)) * exp(-t_step * (4.0 + (1.0 - K2) * 8.0))",
+                "block_formula": "",
+                "polyphony": 2,
+                "attack": 0.005,
+                "decay": 0.2,
+                "sustain": 0.7,
+                "release": 0.3,
+                "env_curve": "exponential",
+                "unison_voices": 1,
+                "unison_detune": 0.0
+            }
+        },
+        "patterns": {
+            "pat_break": {
+                "length_steps": 16,
+                "name": "Breakdown - Minimal Decay",
+                "time_sig_denominator": 4,
+                "time_sig_numerator": 4,
+                "tracks": {
+                    "metallic_chime": {
+                        "clock_divider": 1.0,
+                        "delay_send": 0.4,
+                        "filter_cutoff": 9000.0,
+                        "filter_type": "lowpass",
+                        "fx_send": 0.5,
+                        "mute": false,
+                        "name": "metallic_chime",
+                        "pan": 0.25,
+                        "playback_direction": "forward",
+                        "reverb_send": 0.7,
+                        "solo": false,
+                        "steps": [
+                            {
+                                "active": true,
+                                "gate": 0.98,
+                                "micro_timing": 0.0,
+                                "note": "D4",
+                                "notes": [
+                                    "D4"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 0,
+                                "velocity": 0.85
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.98,
+                                "micro_timing": 0.0,
+                                "note": "A3",
+                                "notes": [
+                                    "A3"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 8,
+                                "velocity": 0.75
+                            }
+                        ],
+                        "track_length_steps": 16,
+                        "volume": 0.85
+                    },
+                    "sub_braam": {
+                        "clock_divider": 1.0,
+                        "delay_send": 0.2,
+                        "filter_cutoff": 1400.0,
+                        "filter_type": "lowpass",
+                        "fx_send": 0.3,
+                        "mute": false,
+                        "name": "sub_braam",
+                        "pan": 0.0,
+                        "playback_direction": "forward",
+                        "reverb_send": 0.5,
+                        "solo": false,
+                        "steps": [
+                            {
+                                "active": true,
+                                "gate": 0.98,
+                                "micro_timing": 0.0,
+                                "note": "D1",
+                                "notes": [
+                                    "D1"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 0,
+                                "velocity": 0.8
+                            }
+                        ],
+                        "track_length_steps": 16,
+                        "volume": 0.8
+                    }
+                }
+            },
+            "pat_chorus": {
+                "length_steps": 16,
+                "name": "Chorus - Full Apex Peak",
+                "time_sig_denominator": 4,
+                "time_sig_numerator": 4,
+                "tracks": {
+                    "brass_swell": {
+                        "clock_divider": 1.0,
+                        "delay_send": 0.2,
+                        "filter_cutoff": 8500.0,
+                        "filter_type": "lowpass",
+                        "fx_send": 0.35,
+                        "mute": false,
+                        "name": "brass_swell",
+                        "pan": 0.25,
+                        "playback_direction": "forward",
+                        "reverb_send": 0.5,
+                        "solo": false,
+                        "steps": [
+                            {
+                                "active": true,
+                                "gate": 0.95,
+                                "micro_timing": 0.0,
+                                "note": "D2",
+                                "notes": [
+                                    "D2"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 0,
+                                "velocity": 1.0
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.95,
+                                "micro_timing": 0.0,
+                                "note": "F2",
+                                "notes": [
+                                    "F2"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 4,
+                                "velocity": 0.95
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.95,
+                                "micro_timing": 0.0,
+                                "note": "A#1",
+                                "notes": [
+                                    "A#1"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 8,
+                                "velocity": 1.0
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.95,
+                                "micro_timing": 0.0,
+                                "note": "C2",
+                                "notes": [
+                                    "C2"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 12,
+                                "velocity": 0.95
+                            }
+                        ],
+                        "track_length_steps": 16,
+                        "volume": 0.9
+                    },
+                    "metallic_chime": {
+                        "clock_divider": 1.0,
+                        "delay_send": 0.35,
+                        "filter_cutoff": 11000.0,
+                        "filter_type": "lowpass",
+                        "fx_send": 0.45,
+                        "mute": false,
+                        "name": "metallic_chime",
+                        "pan": 0.3,
+                        "playback_direction": "forward",
+                        "reverb_send": 0.65,
+                        "solo": false,
+                        "steps": [
+                            {
+                                "active": true,
+                                "gate": 0.9,
+                                "micro_timing": 0.0,
+                                "note": "D4",
+                                "notes": [
+                                    "D4"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 0,
+                                "velocity": 1.0
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.9,
+                                "micro_timing": 0.0,
+                                "note": "F4",
+                                "notes": [
+                                    "F4"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 8,
+                                "velocity": 0.95
+                            }
+                        ],
+                        "track_length_steps": 16,
+                        "volume": 0.8
+                    },
+                    "ostinato_strings": {
+                        "clock_divider": 1.0,
+                        "delay_send": 0.2,
+                        "filter_cutoff": 7000.0,
+                        "filter_type": "lowpass",
+                        "fx_send": 0.35,
+                        "mute": false,
+                        "name": "ostinato_strings",
+                        "pan": -0.25,
+                        "playback_direction": "forward",
+                        "reverb_send": 0.4,
+                        "solo": false,
+                        "steps": [
+                            {
+                                "active": true,
+                                "gate": 0.25,
+                                "micro_timing": 0.0,
+                                "note": "D3",
+                                "notes": [
+                                    "D3"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 0,
+                                "velocity": 1.0
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.25,
+                                "micro_timing": 0.02,
+                                "note": "F3",
+                                "notes": [
+                                    "F3"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 1,
+                                "velocity": 0.85
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.25,
+                                "micro_timing": 0.0,
+                                "note": "A3",
+                                "notes": [
+                                    "A3"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 2,
+                                "velocity": 0.9
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.25,
+                                "micro_timing": 0.02,
+                                "note": "D4",
+                                "notes": [
+                                    "D4"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 3,
+                                "velocity": 0.95
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.25,
+                                "micro_timing": 0.0,
+                                "note": "F3",
+                                "notes": [
+                                    "F3"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 4,
+                                "velocity": 0.95
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.25,
+                                "micro_timing": 0.02,
+                                "note": "A3",
+                                "notes": [
+                                    "A3"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 5,
+                                "velocity": 0.85
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.25,
+                                "micro_timing": 0.0,
+                                "note": "D4",
+                                "notes": [
+                                    "D4"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 6,
+                                "velocity": 0.9
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.25,
+                                "micro_timing": 0.02,
+                                "note": "F4",
+                                "notes": [
+                                    "F4"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 7,
+                                "velocity": 1.0
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.25,
+                                "micro_timing": 0.0,
+                                "note": "A3",
+                                "notes": [
+                                    "A3"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 8,
+                                "velocity": 1.0
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.25,
+                                "micro_timing": 0.02,
+                                "note": "D4",
+                                "notes": [
+                                    "D4"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 9,
+                                "velocity": 0.85
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.25,
+                                "micro_timing": 0.0,
+                                "note": "F4",
+                                "notes": [
+                                    "F4"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 10,
+                                "velocity": 0.9
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.25,
+                                "micro_timing": 0.02,
+                                "note": "A4",
+                                "notes": [
+                                    "A4"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 11,
+                                "velocity": 0.95
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.25,
+                                "micro_timing": 0.0,
+                                "note": "C4",
+                                "notes": [
+                                    "C4"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 12,
+                                "velocity": 0.95
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.25,
+                                "micro_timing": 0.02,
+                                "note": "E4",
+                                "notes": [
+                                    "E4"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 13,
+                                "velocity": 0.85
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.25,
+                                "micro_timing": 0.0,
+                                "note": "G4",
+                                "notes": [
+                                    "G4"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 14,
+                                "velocity": 0.9
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.25,
+                                "micro_timing": 0.02,
+                                "note": "C5",
+                                "notes": [
+                                    "C5"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 15,
+                                "velocity": 1.0
+                            }
+                        ],
+                        "track_length_steps": 16,
+                        "volume": 0.9
+                    },
+                    "sub_braam": {
+                        "clock_divider": 1.0,
+                        "delay_send": 0.1,
+                        "filter_cutoff": 2400.0,
+                        "filter_type": "lowpass",
+                        "fx_send": 0.25,
+                        "mute": false,
+                        "name": "sub_braam",
+                        "pan": 0.0,
+                        "playback_direction": "forward",
+                        "reverb_send": 0.45,
+                        "solo": false,
+                        "steps": [
+                            {
+                                "active": true,
+                                "gate": 0.95,
+                                "micro_timing": 0.0,
+                                "note": "D1",
+                                "notes": [
+                                    "D1"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 0,
+                                "velocity": 1.0
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.95,
+                                "micro_timing": 0.0,
+                                "note": "F1",
+                                "notes": [
+                                    "F1"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 4,
+                                "velocity": 0.95
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.95,
+                                "micro_timing": 0.0,
+                                "note": "A#0",
+                                "notes": [
+                                    "A#0"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 8,
+                                "velocity": 1.0
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.95,
+                                "micro_timing": 0.0,
+                                "note": "C1",
+                                "notes": [
+                                    "C1"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 12,
+                                "velocity": 0.95
+                            }
+                        ],
+                        "track_length_steps": 16,
+                        "volume": 1.0
+                    },
+                    "war_drums": {
+                        "clock_divider": 1.0,
+                        "delay_send": 0.0,
+                        "filter_cutoff": 3500.0,
+                        "filter_type": "lowpass",
+                        "fx_send": 0.15,
+                        "mute": false,
+                        "name": "war_drums",
+                        "pan": -0.1,
+                        "playback_direction": "forward",
+                        "reverb_send": 0.35,
+                        "solo": false,
+                        "steps": [
+                            {
+                                "active": true,
+                                "gate": 0.5,
+                                "micro_timing": 0.0,
+                                "note": "C1",
+                                "notes": [
+                                    "C1"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 0,
+                                "velocity": 1.0
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.5,
+                                "micro_timing": 0.02,
+                                "note": "C1",
+                                "notes": [
+                                    "C1"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 3,
+                                "velocity": 0.85
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.5,
+                                "micro_timing": 0.0,
+                                "note": "C1",
+                                "notes": [
+                                    "C1"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 6,
+                                "velocity": 0.9
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.5,
+                                "micro_timing": 0.0,
+                                "note": "C1",
+                                "notes": [
+                                    "C1"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 8,
+                                "velocity": 1.0
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.5,
+                                "micro_timing": 0.02,
+                                "note": "C1",
+                                "notes": [
+                                    "C1"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 10,
+                                "velocity": 0.85
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.5,
+                                "micro_timing": 0.0,
+                                "note": "C1",
+                                "notes": [
+                                    "C1"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 12,
+                                "velocity": 0.95
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.5,
+                                "micro_timing": 0.02,
+                                "note": "C1",
+                                "notes": [
+                                    "C1"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 14,
+                                "velocity": 0.9
+                            }
+                        ],
+                        "track_length_steps": 16,
+                        "volume": 0.95
+                    }
+                }
+            },
+            "pat_fill": {
+                "length_steps": 16,
+                "name": "Fill - Dynamic Roll Transition",
+                "time_sig_denominator": 4,
+                "time_sig_numerator": 4,
+                "is_fill_pattern": true,
+                "tracks": {
+                    "sub_braam": {
+                        "clock_divider": 1.0,
+                        "delay_send": 0.1,
+                        "filter_cutoff": 2000.0,
+                        "filter_type": "lowpass",
+                        "fx_send": 0.2,
+                        "mute": false,
+                        "name": "sub_braam",
+                        "pan": 0.0,
+                        "playback_direction": "forward",
+                        "reverb_send": 0.4,
+                        "solo": false,
+                        "steps": [
+                            {
+                                "active": true,
+                                "gate": 0.9,
+                                "micro_timing": 0.0,
+                                "note": "D1",
+                                "notes": [
+                                    "D1"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 0,
+                                "velocity": 0.95
+                            }
+                        ],
+                        "track_length_steps": 16,
+                        "volume": 0.9
+                    },
+                    "war_drums": {
+                        "clock_divider": 1.0,
+                        "delay_send": 0.0,
+                        "filter_cutoff": 4500.0,
+                        "filter_type": "lowpass",
+                        "fx_send": 0.15,
+                        "mute": false,
+                        "name": "war_drums",
+                        "pan": 0.0,
+                        "playback_direction": "forward",
+                        "reverb_send": 0.4,
+                        "solo": false,
+                        "steps": [
+                            {
+                                "active": true,
+                                "gate": 0.5,
+                                "micro_timing": 0.0,
+                                "note": "C1",
+                                "notes": [
+                                    "C1"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 0,
+                                "velocity": 0.9
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.5,
+                                "micro_timing": 0.0,
+                                "note": "C1",
+                                "notes": [
+                                    "C1"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 4,
+                                "velocity": 0.85
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.5,
+                                "micro_timing": 0.0,
+                                "note": "C1",
+                                "notes": [
+                                    "C1"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 8,
+                                "velocity": 0.9
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.5,
+                                "micro_timing": 0.015,
+                                "note": "C1",
+                                "notes": [
+                                    "C1"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 10,
+                                "velocity": 0.9
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.5,
+                                "micro_timing": 0.015,
+                                "note": "C1",
+                                "notes": [
+                                    "C1"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 2,
+                                "step": 12,
+                                "velocity": 0.95
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.5,
+                                "micro_timing": 0.0,
+                                "note": "C1",
+                                "notes": [
+                                    "C1"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 2,
+                                "step": 14,
+                                "velocity": 1.0
+                            }
+                        ],
+                        "track_length_steps": 16,
+                        "volume": 1.0
+                    }
+                }
+            },
+            "pat_verse": {
+                "length_steps": 16,
+                "name": "Verse - Tension Build",
+                "time_sig_denominator": 4,
+                "time_sig_numerator": 4,
+                "tracks": {
+                    "brass_swell": {
+                        "clock_divider": 1.0,
+                        "delay_send": 0.15,
+                        "filter_cutoff": 5500.0,
+                        "filter_type": "lowpass",
+                        "fx_send": 0.3,
+                        "mute": false,
+                        "name": "brass_swell",
+                        "pan": 0.2,
+                        "playback_direction": "forward",
+                        "reverb_send": 0.5,
+                        "solo": false,
+                        "steps": [
+                            {
+                                "active": true,
+                                "gate": 0.95,
+                                "micro_timing": 0.0,
+                                "note": "D2",
+                                "notes": [
+                                    "D2"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 0,
+                                "velocity": 0.85
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.95,
+                                "micro_timing": 0.0,
+                                "note": "A2",
+                                "notes": [
+                                    "A2"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 8,
+                                "velocity": 0.9
+                            }
+                        ],
+                        "track_length_steps": 16,
+                        "volume": 0.8
+                    },
+                    "metallic_chime": {
+                        "clock_divider": 1.0,
+                        "delay_send": 0.3,
+                        "filter_cutoff": 9500.0,
+                        "filter_type": "lowpass",
+                        "fx_send": 0.4,
+                        "mute": false,
+                        "name": "metallic_chime",
+                        "pan": 0.3,
+                        "playback_direction": "forward",
+                        "reverb_send": 0.6,
+                        "solo": false,
+                        "steps": [
+                            {
+                                "active": true,
+                                "gate": 0.9,
+                                "micro_timing": 0.0,
+                                "note": "D4",
+                                "notes": [
+                                    "D4"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 0,
+                                "velocity": 0.85
+                            }
+                        ],
+                        "track_length_steps": 16,
+                        "volume": 0.75
+                    },
+                    "ostinato_strings": {
+                        "clock_divider": 1.0,
+                        "delay_send": 0.25,
+                        "filter_cutoff": 5000.0,
+                        "filter_type": "lowpass",
+                        "fx_send": 0.3,
+                        "mute": false,
+                        "name": "ostinato_strings",
+                        "pan": -0.2,
+                        "playback_direction": "forward",
+                        "reverb_send": 0.35,
+                        "solo": false,
+                        "steps": [
+                            {
+                                "active": true,
+                                "gate": 0.2,
+                                "micro_timing": 0.0,
+                                "note": "D3",
+                                "notes": [
+                                    "D3"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 0,
+                                "velocity": 0.9
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.2,
+                                "micro_timing": 0.02,
+                                "note": "D3",
+                                "notes": [
+                                    "D3"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 2,
+                                "velocity": 0.75
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.2,
+                                "micro_timing": 0.0,
+                                "note": "F3",
+                                "notes": [
+                                    "F3"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 4,
+                                "velocity": 0.85
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.2,
+                                "micro_timing": 0.02,
+                                "note": "D3",
+                                "notes": [
+                                    "D3"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 6,
+                                "velocity": 0.75
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.2,
+                                "micro_timing": 0.0,
+                                "note": "A3",
+                                "notes": [
+                                    "A3"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 8,
+                                "velocity": 0.9
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.2,
+                                "micro_timing": 0.02,
+                                "note": "D3",
+                                "notes": [
+                                    "D3"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 10,
+                                "velocity": 0.75
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.2,
+                                "micro_timing": 0.0,
+                                "note": "F3",
+                                "notes": [
+                                    "F3"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 12,
+                                "velocity": 0.85
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.2,
+                                "micro_timing": 0.02,
+                                "note": "E3",
+                                "notes": [
+                                    "E3"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 14,
+                                "velocity": 0.8
+                            }
+                        ],
+                        "track_length_steps": 16,
+                        "volume": 0.85
+                    },
+                    "sub_braam": {
+                        "clock_divider": 1.0,
+                        "delay_send": 0.1,
+                        "filter_cutoff": 1800.0,
+                        "filter_type": "lowpass",
+                        "fx_send": 0.2,
+                        "mute": false,
+                        "name": "sub_braam",
+                        "pan": 0.0,
+                        "playback_direction": "forward",
+                        "reverb_send": 0.4,
+                        "solo": false,
+                        "steps": [
+                            {
+                                "active": true,
+                                "gate": 0.95,
+                                "micro_timing": 0.0,
+                                "note": "D1",
+                                "notes": [
+                                    "D1"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 0,
+                                "velocity": 1.0
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.95,
+                                "micro_timing": 0.0,
+                                "note": "D1",
+                                "notes": [
+                                    "D1"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 8,
+                                "velocity": 0.85
+                            }
+                        ],
+                        "track_length_steps": 16,
+                        "volume": 0.95
+                    },
+                    "war_drums": {
+                        "clock_divider": 1.0,
+                        "delay_send": 0.0,
+                        "filter_cutoff": 3000.0,
+                        "filter_type": "lowpass",
+                        "fx_send": 0.1,
+                        "mute": false,
+                        "name": "war_drums",
+                        "pan": -0.1,
+                        "playback_direction": "forward",
+                        "reverb_send": 0.3,
+                        "solo": false,
+                        "steps": [
+                            {
+                                "active": true,
+                                "gate": 0.5,
+                                "micro_timing": 0.0,
+                                "note": "C1",
+                                "notes": [
+                                    "C1"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 0,
+                                "velocity": 1.0
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.5,
+                                "micro_timing": 0.02,
+                                "note": "C1",
+                                "notes": [
+                                    "C1"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 6,
+                                "velocity": 0.75
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.5,
+                                "micro_timing": 0.0,
+                                "note": "C1",
+                                "notes": [
+                                    "C1"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 8,
+                                "velocity": 0.95
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.5,
+                                "micro_timing": 0.02,
+                                "note": "C1",
+                                "notes": [
+                                    "C1"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 14,
+                                "velocity": 0.8
+                            }
+                        ],
+                        "track_length_steps": 16,
+                        "volume": 0.9
+                    }
+                }
+            }
+        }
+    },
+    "ui": {
+        "accent_color": "#E11D48",
+        "background_color": "#090A0F",
+        "surface_color": "#141722",
+        "text_primary_color": "#F8FAFC",
+        "text_secondary_color": "#94A3B8",
+        "theme_mode": "dark"
+    }
+}

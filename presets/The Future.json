@@ -1,0 +1,2309 @@
+{
+    "version": "1.1.0",
+    "metadata": {
+        "name": "The Future",
+        "author": "Pranav Pandey",
+        "category": "Background Score",
+        "description": "An uninterrupted, hypnotic continuous cinematic soundscape. Uses sustained cello pads, pulsing ostinato basslines, overlapping organ-like arpeggios, and soaring lead melodies to eliminate all silence and create seamless forward motion.",
+        "pack_id": "custom"
+    },
+    "controls": [
+        {
+            "default": 0.55,
+            "id": "K1",
+            "is_bipolar": false,
+            "label": "Wall-of-Sound Saturation",
+            "max": 1.0,
+            "min": 0.0,
+            "step": 0.01
+        },
+        {
+            "default": 0.65,
+            "id": "K2",
+            "is_bipolar": false,
+            "label": "Low End Reaver Cutoff",
+            "max": 1.0,
+            "min": 0.0,
+            "step": 0.01
+        },
+        {
+            "default": 0.85,
+            "id": "K3",
+            "is_bipolar": false,
+            "label": "Master Gain",
+            "max": 1.0,
+            "min": 0.0,
+            "step": 0.01
+        },
+        {
+            "default": 0.8,
+            "id": "K4",
+            "is_bipolar": false,
+            "label": "Spatial / Reverb Wetness",
+            "max": 1.0,
+            "min": 0.0,
+            "step": 0.01
+        }
+    ],
+    "macros": [
+        {
+            "id": "M1",
+            "label": "Horizon Swell",
+            "value": 0.55,
+            "targets": [
+                {
+                    "target_param_id": "K1",
+                    "min_val": 0.25,
+                    "max_val": 0.95
+                },
+                {
+                    "target_param_id": "K4",
+                    "min_val": 0.35,
+                    "max_val": 0.9
+                }
+            ]
+        }
+    ],
+    "dsp": {
+        "block_formula": "",
+        "buffer_size": 512,
+        "oversampling": 2,
+        "sample_formula": "x"
+    },
+    "master_fx": {
+        "delay_send_level": 0.0,
+        "master_filter_cutoff": 20000.0,
+        "master_volume": 1.0,
+        "reverb_send_level": 0.0
+    },
+    "groovebox": {
+        "enabled": true,
+        "bpm": 105.0,
+        "swing": 0.04,
+        "playback_mode": "chain",
+        "current_pattern": "pat_01_future_awakening",
+        "song_chain": [
+            "pat_01_future_awakening",
+            "pat_02_future_pulse",
+            "pat_03_future_apex",
+            "pat_04_future_horizon"
+        ],
+        "arp": {
+            "enabled": false,
+            "gate": 0.5,
+            "latch": false,
+            "mode": "up",
+            "octaves": 1,
+            "rate": "1/16"
+        },
+        "scale": {
+            "enabled": false,
+            "root_note": "C",
+            "scale_type": "chromatic"
+        },
+        "synths": {
+            "synth_kick": {
+                "name": "Infinite Cinematic Sub Swell",
+                "sample_formula": "tanh(sin(2 * PI * (30 + 60 * exp(-t_step * 8)) * t_step) * (1.0 + K1 * 4.0)) * exp(-t_step * 1.5)",
+                "block_formula": "",
+                "polyphony": 1,
+                "attack": 0.02,
+                "decay": 1.2,
+                "sustain": 0.3,
+                "release": 1.0,
+                "env_curve": "exponential",
+                "unison_voices": 1,
+                "unison_detune": 0.0
+            },
+            "synth_lead": {
+                "name": "Organ / String Swell Arp",
+                "sample_formula": "(sin(2 * PI * note_freq * t_step) * 0.4 + saw(2 * PI * note_freq * t_step) * 0.3 + sin(2 * PI * note_freq * 2.0 * t_step) * 0.3) * (0.8 + 0.2 * sin(2 * PI * 5.0 * t)) * exp(-t_step * 0.8)",
+                "block_formula": "",
+                "polyphony": 6,
+                "attack": 0.03,
+                "decay": 1.0,
+                "sustain": 0.7,
+                "release": 1.5,
+                "env_curve": "exponential",
+                "unison_voices": 1,
+                "unison_detune": 0.0
+            },
+            "synth_snare": {
+                "name": "Sustained Hybrid Drone / Resonator",
+                "sample_formula": "(sin(2 * PI * (65 + 15 * sin(2 * PI * 3.0 * t_step)) * t_step) * 0.6 + noise() * 0.4) * exp(-t_step * 2.0)",
+                "block_formula": "",
+                "polyphony": 2,
+                "attack": 0.1,
+                "decay": 0.8,
+                "sustain": 0.4,
+                "release": 1.2,
+                "env_curve": "exponential",
+                "unison_voices": 1,
+                "unison_detune": 0.0
+            }
+        },
+        "patterns": {
+            "pat_01_future_awakening": {
+                "length_steps": 64,
+                "name": "Act I: Infinite Horizon",
+                "time_sig_denominator": 4,
+                "time_sig_numerator": 4,
+                "tracks": {
+                    "synth_kick": {
+                        "clock_divider": 1.0,
+                        "delay_send": 0.0,
+                        "filter_cutoff": 1400.0,
+                        "filter_type": "lowpass",
+                        "fx_send": 0.6,
+                        "mute": false,
+                        "name": "synth_kick",
+                        "pan": 0.0,
+                        "playback_direction": "forward",
+                        "reverb_send": 0.0,
+                        "solo": false,
+                        "steps": [
+                            {
+                                "active": true,
+                                "gate": 1.0,
+                                "locks": {
+                                    "K1": 0.4
+                                },
+                                "micro_timing": 0.0,
+                                "note": "C1",
+                                "notes": [
+                                    "C1"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 0,
+                                "velocity": 0.9
+                            },
+                            {
+                                "active": true,
+                                "gate": 1.0,
+                                "locks": {
+                                    "K1": 0.4
+                                },
+                                "micro_timing": 0.0,
+                                "note": "C1",
+                                "notes": [
+                                    "C1"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 16,
+                                "velocity": 0.85
+                            },
+                            {
+                                "active": true,
+                                "gate": 1.0,
+                                "locks": {
+                                    "K1": 0.45
+                                },
+                                "micro_timing": 0.0,
+                                "note": "G#0",
+                                "notes": [
+                                    "G#0"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 32,
+                                "velocity": 0.9
+                            },
+                            {
+                                "active": true,
+                                "gate": 1.0,
+                                "locks": {
+                                    "K1": 0.45
+                                },
+                                "micro_timing": 0.0,
+                                "note": "A#0",
+                                "notes": [
+                                    "A#0"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 48,
+                                "velocity": 0.85
+                            }
+                        ],
+                        "track_length_steps": 64,
+                        "volume": 0.9
+                    },
+                    "synth_lead": {
+                        "clock_divider": 1.0,
+                        "delay_send": 0.0,
+                        "filter_cutoff": 6500.0,
+                        "filter_type": "lowpass",
+                        "fx_send": 0.85,
+                        "mute": false,
+                        "name": "synth_lead",
+                        "pan": 0.12,
+                        "playback_direction": "forward",
+                        "reverb_send": 0.0,
+                        "solo": false,
+                        "steps": [
+                            {
+                                "active": true,
+                                "gate": 0.9,
+                                "micro_timing": 0.0,
+                                "note": "C4",
+                                "notes": [
+                                    "C4"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 0,
+                                "velocity": 0.7
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.9,
+                                "micro_timing": 0.0,
+                                "note": "D#4",
+                                "notes": [
+                                    "D#4"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 4,
+                                "velocity": 0.7
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.9,
+                                "micro_timing": 0.0,
+                                "note": "G4",
+                                "notes": [
+                                    "G4"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 8,
+                                "velocity": 0.75
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.9,
+                                "micro_timing": 0.0,
+                                "note": "C5",
+                                "notes": [
+                                    "C5"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 12,
+                                "velocity": 0.75
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.9,
+                                "micro_timing": 0.0,
+                                "note": "G4",
+                                "notes": [
+                                    "G4"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 16,
+                                "velocity": 0.7
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.9,
+                                "micro_timing": 0.0,
+                                "note": "D#4",
+                                "notes": [
+                                    "D#4"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 20,
+                                "velocity": 0.7
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.9,
+                                "micro_timing": 0.0,
+                                "note": "C4",
+                                "notes": [
+                                    "C4"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 24,
+                                "velocity": 0.7
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.9,
+                                "micro_timing": 0.0,
+                                "note": "D#4",
+                                "notes": [
+                                    "D#4"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 28,
+                                "velocity": 0.7
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.9,
+                                "micro_timing": 0.0,
+                                "note": "C4",
+                                "notes": [
+                                    "C4"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 32,
+                                "velocity": 0.75
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.9,
+                                "micro_timing": 0.0,
+                                "note": "D#4",
+                                "notes": [
+                                    "D#4"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 36,
+                                "velocity": 0.75
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.9,
+                                "micro_timing": 0.0,
+                                "note": "G#4",
+                                "notes": [
+                                    "G#4"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 40,
+                                "velocity": 0.8
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.9,
+                                "micro_timing": 0.0,
+                                "note": "C5",
+                                "notes": [
+                                    "C5"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 44,
+                                "velocity": 0.8
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.9,
+                                "micro_timing": 0.0,
+                                "note": "D5",
+                                "notes": [
+                                    "D5"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 48,
+                                "velocity": 0.8
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.9,
+                                "micro_timing": 0.0,
+                                "note": "A#4",
+                                "notes": [
+                                    "A#4"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 52,
+                                "velocity": 0.75
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.9,
+                                "micro_timing": 0.0,
+                                "note": "G4",
+                                "notes": [
+                                    "G4"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 56,
+                                "velocity": 0.75
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.9,
+                                "micro_timing": 0.0,
+                                "note": "D#4",
+                                "notes": [
+                                    "D#4"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 60,
+                                "velocity": 0.7
+                            }
+                        ],
+                        "track_length_steps": 64,
+                        "volume": 0.8
+                    },
+                    "synth_snare": {
+                        "clock_divider": 1.0,
+                        "delay_send": 0.0,
+                        "filter_cutoff": 3800.0,
+                        "filter_type": "lowpass",
+                        "fx_send": 0.8,
+                        "mute": false,
+                        "name": "synth_snare",
+                        "pan": -0.2,
+                        "playback_direction": "forward",
+                        "reverb_send": 0.0,
+                        "solo": false,
+                        "steps": [
+                            {
+                                "active": true,
+                                "gate": 1.0,
+                                "micro_timing": 0.0,
+                                "note": "C2",
+                                "notes": [
+                                    "C2"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 0,
+                                "velocity": 0.6
+                            },
+                            {
+                                "active": true,
+                                "gate": 1.0,
+                                "micro_timing": 0.0,
+                                "note": "G#1",
+                                "notes": [
+                                    "G#1"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 32,
+                                "velocity": 0.65
+                            }
+                        ],
+                        "track_length_steps": 64,
+                        "volume": 0.65
+                    }
+                }
+            },
+            "pat_02_future_pulse": {
+                "length_steps": 64,
+                "name": "Act II: Driving Ostinato Pulse",
+                "time_sig_denominator": 4,
+                "time_sig_numerator": 4,
+                "tracks": {
+                    "synth_kick": {
+                        "clock_divider": 1.0,
+                        "delay_send": 0.0,
+                        "filter_cutoff": 1800.0,
+                        "filter_type": "lowpass",
+                        "fx_send": 0.5,
+                        "mute": false,
+                        "name": "synth_kick",
+                        "pan": 0.0,
+                        "playback_direction": "forward",
+                        "reverb_send": 0.0,
+                        "solo": false,
+                        "steps": [
+                            {
+                                "active": true,
+                                "gate": 1.0,
+                                "locks": {
+                                    "K1": 0.5
+                                },
+                                "micro_timing": 0.0,
+                                "note": "C1",
+                                "notes": [
+                                    "C1"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 0,
+                                "velocity": 0.95
+                            },
+                            {
+                                "active": true,
+                                "gate": 1.0,
+                                "locks": {
+                                    "K1": 0.5
+                                },
+                                "micro_timing": 0.015,
+                                "note": "C1",
+                                "notes": [
+                                    "C1"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 8,
+                                "velocity": 0.85
+                            },
+                            {
+                                "active": true,
+                                "gate": 1.0,
+                                "locks": {
+                                    "K1": 0.55
+                                },
+                                "micro_timing": 0.0,
+                                "note": "C1",
+                                "notes": [
+                                    "C1"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 16,
+                                "velocity": 0.9
+                            },
+                            {
+                                "active": true,
+                                "gate": 1.0,
+                                "locks": {
+                                    "K1": 0.55
+                                },
+                                "micro_timing": 0.015,
+                                "note": "C1",
+                                "notes": [
+                                    "C1"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 24,
+                                "velocity": 0.85
+                            },
+                            {
+                                "active": true,
+                                "gate": 1.0,
+                                "locks": {
+                                    "K1": 0.6
+                                },
+                                "micro_timing": 0.0,
+                                "note": "G#0",
+                                "notes": [
+                                    "G#0"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 32,
+                                "velocity": 0.95
+                            },
+                            {
+                                "active": true,
+                                "gate": 1.0,
+                                "locks": {
+                                    "K1": 0.6
+                                },
+                                "micro_timing": 0.015,
+                                "note": "G#0",
+                                "notes": [
+                                    "G#0"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 40,
+                                "velocity": 0.85
+                            },
+                            {
+                                "active": true,
+                                "gate": 1.0,
+                                "locks": {
+                                    "K1": 0.65
+                                },
+                                "micro_timing": 0.0,
+                                "note": "A#0",
+                                "notes": [
+                                    "A#0"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 48,
+                                "velocity": 0.95
+                            },
+                            {
+                                "active": true,
+                                "gate": 1.0,
+                                "locks": {
+                                    "K1": 0.65
+                                },
+                                "micro_timing": 0.015,
+                                "note": "A#0",
+                                "notes": [
+                                    "A#0"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 56,
+                                "velocity": 0.9
+                            }
+                        ],
+                        "track_length_steps": 64,
+                        "volume": 0.95
+                    },
+                    "synth_lead": {
+                        "clock_divider": 1.0,
+                        "delay_send": 0.0,
+                        "filter_cutoff": 9500.0,
+                        "filter_type": "lowpass",
+                        "fx_send": 0.75,
+                        "mute": false,
+                        "name": "synth_lead",
+                        "pan": 0.15,
+                        "playback_direction": "forward",
+                        "reverb_send": 0.0,
+                        "solo": false,
+                        "steps": [
+                            {
+                                "active": true,
+                                "gate": 0.8,
+                                "micro_timing": 0.0,
+                                "note": "C4",
+                                "notes": [
+                                    "C4"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 0,
+                                "velocity": 0.8
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.8,
+                                "micro_timing": 0.0,
+                                "note": "D#4",
+                                "notes": [
+                                    "D#4"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 2,
+                                "velocity": 0.75
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.8,
+                                "micro_timing": 0.0,
+                                "note": "G4",
+                                "notes": [
+                                    "G4"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 4,
+                                "velocity": 0.85
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.8,
+                                "micro_timing": 0.0,
+                                "note": "C5",
+                                "notes": [
+                                    "C5"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 6,
+                                "velocity": 0.85
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.8,
+                                "micro_timing": 0.0,
+                                "note": "D#5",
+                                "notes": [
+                                    "D#5"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 8,
+                                "velocity": 0.9
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.8,
+                                "micro_timing": 0.0,
+                                "note": "C5",
+                                "notes": [
+                                    "C5"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 10,
+                                "velocity": 0.85
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.8,
+                                "micro_timing": 0.0,
+                                "note": "G4",
+                                "notes": [
+                                    "G4"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 12,
+                                "velocity": 0.8
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.8,
+                                "micro_timing": 0.0,
+                                "note": "D#4",
+                                "notes": [
+                                    "D#4"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 14,
+                                "velocity": 0.75
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.8,
+                                "micro_timing": 0.0,
+                                "note": "C4",
+                                "notes": [
+                                    "C4"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 16,
+                                "velocity": 0.8
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.8,
+                                "micro_timing": 0.0,
+                                "note": "D#4",
+                                "notes": [
+                                    "D#4"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 18,
+                                "velocity": 0.75
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.8,
+                                "micro_timing": 0.0,
+                                "note": "G4",
+                                "notes": [
+                                    "G4"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 20,
+                                "velocity": 0.85
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.8,
+                                "micro_timing": 0.0,
+                                "note": "C5",
+                                "notes": [
+                                    "C5"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 22,
+                                "velocity": 0.85
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.8,
+                                "micro_timing": 0.0,
+                                "note": "F5",
+                                "notes": [
+                                    "F5"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 24,
+                                "velocity": 0.9
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.8,
+                                "micro_timing": 0.0,
+                                "note": "D#5",
+                                "notes": [
+                                    "D#5"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 26,
+                                "velocity": 0.85
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.8,
+                                "micro_timing": 0.0,
+                                "note": "C5",
+                                "notes": [
+                                    "C5"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 28,
+                                "velocity": 0.8
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.8,
+                                "micro_timing": 0.0,
+                                "note": "G4",
+                                "notes": [
+                                    "G4"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 30,
+                                "velocity": 0.75
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.8,
+                                "micro_timing": 0.0,
+                                "note": "C4",
+                                "notes": [
+                                    "C4"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 32,
+                                "velocity": 0.85
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.8,
+                                "micro_timing": 0.0,
+                                "note": "D#4",
+                                "notes": [
+                                    "D#4"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 34,
+                                "velocity": 0.8
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.8,
+                                "micro_timing": 0.0,
+                                "note": "G#4",
+                                "notes": [
+                                    "G#4"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 36,
+                                "velocity": 0.85
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.8,
+                                "micro_timing": 0.0,
+                                "note": "C5",
+                                "notes": [
+                                    "C5"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 38,
+                                "velocity": 0.85
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.8,
+                                "micro_timing": 0.0,
+                                "note": "D#5",
+                                "notes": [
+                                    "D#5"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 40,
+                                "velocity": 0.9
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.8,
+                                "micro_timing": 0.0,
+                                "note": "C5",
+                                "notes": [
+                                    "C5"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 42,
+                                "velocity": 0.85
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.8,
+                                "micro_timing": 0.0,
+                                "note": "G#4",
+                                "notes": [
+                                    "G#4"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 44,
+                                "velocity": 0.8
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.8,
+                                "micro_timing": 0.0,
+                                "note": "D#4",
+                                "notes": [
+                                    "D#4"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 46,
+                                "velocity": 0.75
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.8,
+                                "micro_timing": 0.0,
+                                "note": "A#3",
+                                "notes": [
+                                    "A#3"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 48,
+                                "velocity": 0.8
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.8,
+                                "micro_timing": 0.0,
+                                "note": "D4",
+                                "notes": [
+                                    "D4"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 50,
+                                "velocity": 0.8
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.8,
+                                "micro_timing": 0.0,
+                                "note": "F4",
+                                "notes": [
+                                    "F4"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 52,
+                                "velocity": 0.85
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.8,
+                                "micro_timing": 0.0,
+                                "note": "A#4",
+                                "notes": [
+                                    "A#4"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 54,
+                                "velocity": 0.85
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.8,
+                                "micro_timing": 0.0,
+                                "note": "D5",
+                                "notes": [
+                                    "D5"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 56,
+                                "velocity": 0.9
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.8,
+                                "micro_timing": 0.0,
+                                "note": "A#4",
+                                "notes": [
+                                    "A#4"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 58,
+                                "velocity": 0.85
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.8,
+                                "micro_timing": 0.0,
+                                "note": "F4",
+                                "notes": [
+                                    "F4"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 60,
+                                "velocity": 0.8
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.8,
+                                "micro_timing": 0.0,
+                                "note": "D4",
+                                "notes": [
+                                    "D4"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 62,
+                                "velocity": 0.75
+                            }
+                        ],
+                        "track_length_steps": 64,
+                        "volume": 0.85
+                    },
+                    "synth_snare": {
+                        "clock_divider": 1.0,
+                        "delay_send": 0.0,
+                        "filter_cutoff": 5200.0,
+                        "filter_type": "lowpass",
+                        "fx_send": 0.7,
+                        "mute": false,
+                        "name": "synth_snare",
+                        "pan": 0.1,
+                        "playback_direction": "forward",
+                        "reverb_send": 0.0,
+                        "solo": false,
+                        "steps": [
+                            {
+                                "active": true,
+                                "gate": 1.0,
+                                "micro_timing": 0.0,
+                                "note": "C2",
+                                "notes": [
+                                    "C2"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 16,
+                                "velocity": 0.75
+                            },
+                            {
+                                "active": true,
+                                "gate": 1.0,
+                                "micro_timing": 0.0,
+                                "note": "A#1",
+                                "notes": [
+                                    "A#1"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 48,
+                                "velocity": 0.8
+                            }
+                        ],
+                        "track_length_steps": 64,
+                        "volume": 0.75
+                    }
+                }
+            },
+            "pat_03_future_apex": {
+                "length_steps": 64,
+                "name": "Act III: Wall of Sound Apex",
+                "time_sig_denominator": 4,
+                "time_sig_numerator": 4,
+                "tracks": {
+                    "synth_kick": {
+                        "clock_divider": 1.0,
+                        "delay_send": 0.0,
+                        "filter_cutoff": 2600.0,
+                        "filter_type": "lowpass",
+                        "fx_send": 0.3,
+                        "mute": false,
+                        "name": "synth_kick",
+                        "pan": 0.0,
+                        "playback_direction": "forward",
+                        "reverb_send": 0.0,
+                        "solo": false,
+                        "steps": [
+                            {
+                                "active": true,
+                                "gate": 1.0,
+                                "locks": {
+                                    "K1": 0.8
+                                },
+                                "micro_timing": 0.0,
+                                "note": "C1",
+                                "notes": [
+                                    "C1"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 0,
+                                "velocity": 1.0
+                            },
+                            {
+                                "active": true,
+                                "gate": 1.0,
+                                "locks": {
+                                    "K1": 0.8
+                                },
+                                "micro_timing": 0.015,
+                                "note": "C1",
+                                "notes": [
+                                    "C1"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 4,
+                                "velocity": 0.9
+                            },
+                            {
+                                "active": true,
+                                "gate": 1.0,
+                                "locks": {
+                                    "K1": 0.8
+                                },
+                                "micro_timing": 0.0,
+                                "note": "C1",
+                                "notes": [
+                                    "C1"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 8,
+                                "velocity": 0.95
+                            },
+                            {
+                                "active": true,
+                                "gate": 1.0,
+                                "locks": {
+                                    "K1": 0.8
+                                },
+                                "micro_timing": 0.015,
+                                "note": "C1",
+                                "notes": [
+                                    "C1"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 12,
+                                "velocity": 0.9
+                            },
+                            {
+                                "active": true,
+                                "gate": 1.0,
+                                "locks": {
+                                    "K1": 0.85
+                                },
+                                "micro_timing": 0.0,
+                                "note": "C1",
+                                "notes": [
+                                    "C1"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 16,
+                                "velocity": 1.0
+                            },
+                            {
+                                "active": true,
+                                "gate": 1.0,
+                                "locks": {
+                                    "K1": 0.85
+                                },
+                                "micro_timing": 0.015,
+                                "note": "C1",
+                                "notes": [
+                                    "C1"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 20,
+                                "velocity": 0.9
+                            },
+                            {
+                                "active": true,
+                                "gate": 1.0,
+                                "locks": {
+                                    "K1": 0.85
+                                },
+                                "micro_timing": 0.0,
+                                "note": "C1",
+                                "notes": [
+                                    "C1"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 24,
+                                "velocity": 0.95
+                            },
+                            {
+                                "active": true,
+                                "gate": 1.0,
+                                "locks": {
+                                    "K1": 0.85
+                                },
+                                "micro_timing": 0.015,
+                                "note": "C1",
+                                "notes": [
+                                    "C1"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 28,
+                                "velocity": 0.9
+                            },
+                            {
+                                "active": true,
+                                "gate": 1.0,
+                                "locks": {
+                                    "K1": 0.9
+                                },
+                                "micro_timing": 0.0,
+                                "note": "G#0",
+                                "notes": [
+                                    "G#0"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 32,
+                                "velocity": 1.0
+                            },
+                            {
+                                "active": true,
+                                "gate": 1.0,
+                                "locks": {
+                                    "K1": 0.9
+                                },
+                                "micro_timing": 0.015,
+                                "note": "G#0",
+                                "notes": [
+                                    "G#0"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 36,
+                                "velocity": 0.9
+                            },
+                            {
+                                "active": true,
+                                "gate": 1.0,
+                                "locks": {
+                                    "K1": 0.9
+                                },
+                                "micro_timing": 0.0,
+                                "note": "G#0",
+                                "notes": [
+                                    "G#0"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 40,
+                                "velocity": 0.95
+                            },
+                            {
+                                "active": true,
+                                "gate": 1.0,
+                                "locks": {
+                                    "K1": 0.9
+                                },
+                                "micro_timing": 0.015,
+                                "note": "G#0",
+                                "notes": [
+                                    "G#0"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 44,
+                                "velocity": 0.9
+                            },
+                            {
+                                "active": true,
+                                "gate": 1.0,
+                                "locks": {
+                                    "K1": 0.95
+                                },
+                                "micro_timing": 0.0,
+                                "note": "A#0",
+                                "notes": [
+                                    "A#0"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 48,
+                                "velocity": 1.0
+                            },
+                            {
+                                "active": true,
+                                "gate": 1.0,
+                                "locks": {
+                                    "K1": 0.95
+                                },
+                                "micro_timing": 0.015,
+                                "note": "A#0",
+                                "notes": [
+                                    "A#0"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 52,
+                                "velocity": 0.9
+                            },
+                            {
+                                "active": true,
+                                "gate": 1.0,
+                                "locks": {
+                                    "K1": 0.95
+                                },
+                                "micro_timing": 0.0,
+                                "note": "A#0",
+                                "notes": [
+                                    "A#0"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 56,
+                                "velocity": 0.95
+                            },
+                            {
+                                "active": true,
+                                "gate": 1.0,
+                                "locks": {
+                                    "K1": 0.95
+                                },
+                                "micro_timing": 0.015,
+                                "note": "A#0",
+                                "notes": [
+                                    "A#0"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 60,
+                                "velocity": 0.9
+                            }
+                        ],
+                        "track_length_steps": 64,
+                        "volume": 1.0
+                    },
+                    "synth_lead": {
+                        "clock_divider": 1.0,
+                        "delay_send": 0.0,
+                        "filter_cutoff": 14000.0,
+                        "filter_type": "lowpass",
+                        "fx_send": 0.6,
+                        "mute": false,
+                        "name": "synth_lead",
+                        "pan": 0.18,
+                        "playback_direction": "forward",
+                        "reverb_send": 0.0,
+                        "solo": false,
+                        "steps": [
+                            {
+                                "active": true,
+                                "gate": 0.9,
+                                "micro_timing": 0.0,
+                                "note": "C5",
+                                "notes": [
+                                    "C5"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 0,
+                                "velocity": 0.95
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.9,
+                                "micro_timing": 0.0,
+                                "note": "D#5",
+                                "notes": [
+                                    "D#5"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 2,
+                                "velocity": 0.9
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.9,
+                                "micro_timing": 0.0,
+                                "note": "G5",
+                                "notes": [
+                                    "G5"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 4,
+                                "velocity": 1.0
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.9,
+                                "micro_timing": 0.0,
+                                "note": "C6",
+                                "notes": [
+                                    "C6"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 6,
+                                "velocity": 1.0
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.9,
+                                "micro_timing": 0.0,
+                                "note": "D#6",
+                                "notes": [
+                                    "D#6"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 8,
+                                "velocity": 1.0
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.9,
+                                "micro_timing": 0.0,
+                                "note": "C6",
+                                "notes": [
+                                    "C6"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 10,
+                                "velocity": 0.95
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.9,
+                                "micro_timing": 0.0,
+                                "note": "G5",
+                                "notes": [
+                                    "G5"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 12,
+                                "velocity": 0.9
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.9,
+                                "micro_timing": 0.0,
+                                "note": "D#5",
+                                "notes": [
+                                    "D#5"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 14,
+                                "velocity": 0.85
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.9,
+                                "micro_timing": 0.0,
+                                "note": "C5",
+                                "notes": [
+                                    "C5"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 16,
+                                "velocity": 0.9
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.9,
+                                "micro_timing": 0.0,
+                                "note": "D#5",
+                                "notes": [
+                                    "D#5"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 18,
+                                "velocity": 0.85
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.9,
+                                "micro_timing": 0.0,
+                                "note": "G5",
+                                "notes": [
+                                    "G5"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 20,
+                                "velocity": 0.95
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.9,
+                                "micro_timing": 0.0,
+                                "note": "C6",
+                                "notes": [
+                                    "C6"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 22,
+                                "velocity": 0.95
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.9,
+                                "micro_timing": 0.0,
+                                "note": "F6",
+                                "notes": [
+                                    "F6"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 24,
+                                "velocity": 1.0
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.9,
+                                "micro_timing": 0.0,
+                                "note": "D#6",
+                                "notes": [
+                                    "D#6"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 26,
+                                "velocity": 0.95
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.9,
+                                "micro_timing": 0.0,
+                                "note": "C6",
+                                "notes": [
+                                    "C6"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 28,
+                                "velocity": 0.9
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.9,
+                                "micro_timing": 0.0,
+                                "note": "G5",
+                                "notes": [
+                                    "G5"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 30,
+                                "velocity": 0.85
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.9,
+                                "micro_timing": 0.0,
+                                "note": "C5",
+                                "notes": [
+                                    "C5"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 32,
+                                "velocity": 0.95
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.9,
+                                "micro_timing": 0.0,
+                                "note": "D#5",
+                                "notes": [
+                                    "D#5"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 34,
+                                "velocity": 0.9
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.9,
+                                "micro_timing": 0.0,
+                                "note": "G#5",
+                                "notes": [
+                                    "G#5"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 36,
+                                "velocity": 0.95
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.9,
+                                "micro_timing": 0.0,
+                                "note": "C6",
+                                "notes": [
+                                    "C6"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 38,
+                                "velocity": 0.95
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.9,
+                                "micro_timing": 0.0,
+                                "note": "D#6",
+                                "notes": [
+                                    "D#6"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 40,
+                                "velocity": 1.0
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.9,
+                                "micro_timing": 0.0,
+                                "note": "C6",
+                                "notes": [
+                                    "C6"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 42,
+                                "velocity": 0.95
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.9,
+                                "micro_timing": 0.0,
+                                "note": "G#5",
+                                "notes": [
+                                    "G#5"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 44,
+                                "velocity": 0.9
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.9,
+                                "micro_timing": 0.0,
+                                "note": "D#5",
+                                "notes": [
+                                    "D#5"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 46,
+                                "velocity": 0.85
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.9,
+                                "micro_timing": 0.0,
+                                "note": "A#4",
+                                "notes": [
+                                    "A#4"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 48,
+                                "velocity": 0.9
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.9,
+                                "micro_timing": 0.0,
+                                "note": "D5",
+                                "notes": [
+                                    "D5"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 50,
+                                "velocity": 0.9
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.9,
+                                "micro_timing": 0.0,
+                                "note": "F5",
+                                "notes": [
+                                    "F5"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 52,
+                                "velocity": 0.95
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.9,
+                                "micro_timing": 0.0,
+                                "note": "A#5",
+                                "notes": [
+                                    "A#5"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 54,
+                                "velocity": 0.95
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.9,
+                                "micro_timing": 0.0,
+                                "note": "D6",
+                                "notes": [
+                                    "D6"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 56,
+                                "velocity": 1.0
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.9,
+                                "micro_timing": 0.0,
+                                "note": "F6",
+                                "notes": [
+                                    "F6"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 58,
+                                "velocity": 1.0
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.9,
+                                "micro_timing": 0.0,
+                                "note": "G6",
+                                "notes": [
+                                    "G6"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 60,
+                                "velocity": 1.0
+                            },
+                            {
+                                "active": true,
+                                "gate": 1.0,
+                                "micro_timing": 0.0,
+                                "note": "C7",
+                                "notes": [
+                                    "C7"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 62,
+                                "velocity": 1.0
+                            }
+                        ],
+                        "track_length_steps": 64,
+                        "volume": 0.95
+                    },
+                    "synth_snare": {
+                        "clock_divider": 1.0,
+                        "delay_send": 0.0,
+                        "filter_cutoff": 7500.0,
+                        "filter_type": "lowpass",
+                        "fx_send": 0.6,
+                        "mute": false,
+                        "name": "synth_snare",
+                        "pan": -0.15,
+                        "playback_direction": "forward",
+                        "reverb_send": 0.0,
+                        "solo": false,
+                        "steps": [
+                            {
+                                "active": true,
+                                "gate": 1.0,
+                                "micro_timing": 0.0,
+                                "note": "C2",
+                                "notes": [
+                                    "C2"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 8,
+                                "velocity": 0.9
+                            },
+                            {
+                                "active": true,
+                                "gate": 1.0,
+                                "micro_timing": 0.0,
+                                "note": "C2",
+                                "notes": [
+                                    "C2"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 24,
+                                "velocity": 0.9
+                            },
+                            {
+                                "active": true,
+                                "gate": 1.0,
+                                "micro_timing": 0.0,
+                                "note": "G#1",
+                                "notes": [
+                                    "G#1"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 40,
+                                "velocity": 0.95
+                            },
+                            {
+                                "active": true,
+                                "gate": 1.0,
+                                "micro_timing": 0.0,
+                                "note": "A#1",
+                                "notes": [
+                                    "A#1"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 56,
+                                "velocity": 1.0
+                            }
+                        ],
+                        "track_length_steps": 64,
+                        "volume": 0.85
+                    }
+                }
+            },
+            "pat_04_future_horizon": {
+                "length_steps": 64,
+                "name": "Act IV: Eternal Motion Decay",
+                "time_sig_denominator": 4,
+                "time_sig_numerator": 4,
+                "tracks": {
+                    "synth_kick": {
+                        "clock_divider": 1.0,
+                        "delay_send": 0.0,
+                        "filter_cutoff": 1200.0,
+                        "filter_type": "lowpass",
+                        "fx_send": 0.7,
+                        "mute": false,
+                        "name": "synth_kick",
+                        "pan": 0.0,
+                        "playback_direction": "forward",
+                        "reverb_send": 0.0,
+                        "solo": false,
+                        "steps": [
+                            {
+                                "active": true,
+                                "gate": 1.0,
+                                "locks": {
+                                    "K1": 0.5
+                                },
+                                "micro_timing": 0.0,
+                                "note": "C1",
+                                "notes": [
+                                    "C1"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 0,
+                                "velocity": 0.9
+                            },
+                            {
+                                "active": true,
+                                "gate": 1.0,
+                                "locks": {
+                                    "K1": 0.4
+                                },
+                                "micro_timing": 0.0,
+                                "note": "C1",
+                                "notes": [
+                                    "C1"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 16,
+                                "velocity": 0.8
+                            },
+                            {
+                                "active": true,
+                                "gate": 1.0,
+                                "locks": {
+                                    "K1": 0.4
+                                },
+                                "micro_timing": 0.0,
+                                "note": "G#0",
+                                "notes": [
+                                    "G#0"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 32,
+                                "velocity": 0.85
+                            },
+                            {
+                                "active": true,
+                                "gate": 1.0,
+                                "locks": {
+                                    "K1": 0.3
+                                },
+                                "micro_timing": 0.0,
+                                "note": "C1",
+                                "notes": [
+                                    "C1"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 48,
+                                "velocity": 0.75
+                            }
+                        ],
+                        "track_length_steps": 64,
+                        "volume": 0.9
+                    },
+                    "synth_lead": {
+                        "clock_divider": 1.0,
+                        "delay_send": 0.0,
+                        "filter_cutoff": 5500.0,
+                        "filter_type": "lowpass",
+                        "fx_send": 0.85,
+                        "mute": false,
+                        "name": "synth_lead",
+                        "pan": 0.1,
+                        "playback_direction": "forward",
+                        "reverb_send": 0.0,
+                        "solo": false,
+                        "steps": [
+                            {
+                                "active": true,
+                                "gate": 0.9,
+                                "micro_timing": 0.0,
+                                "note": "C6",
+                                "notes": [
+                                    "C6"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 0,
+                                "velocity": 0.9
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.9,
+                                "micro_timing": 0.0,
+                                "note": "G5",
+                                "notes": [
+                                    "G5"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 8,
+                                "velocity": 0.85
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.9,
+                                "micro_timing": 0.0,
+                                "note": "D#5",
+                                "notes": [
+                                    "D#5"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 16,
+                                "velocity": 0.8
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.9,
+                                "micro_timing": 0.0,
+                                "note": "C5",
+                                "notes": [
+                                    "C5"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 24,
+                                "velocity": 0.75
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.9,
+                                "micro_timing": 0.0,
+                                "note": "G#4",
+                                "notes": [
+                                    "G#4"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 32,
+                                "velocity": 0.8
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.9,
+                                "micro_timing": 0.0,
+                                "note": "D#4",
+                                "notes": [
+                                    "D#4"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 40,
+                                "velocity": 0.75
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.95,
+                                "micro_timing": 0.0,
+                                "note": "C4",
+                                "notes": [
+                                    "C4"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 48,
+                                "velocity": 0.8
+                            },
+                            {
+                                "active": true,
+                                "gate": 0.95,
+                                "micro_timing": 0.0,
+                                "note": "C4",
+                                "notes": [
+                                    "C4"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 56,
+                                "velocity": 0.7
+                            }
+                        ],
+                        "track_length_steps": 64,
+                        "volume": 0.85
+                    },
+                    "synth_snare": {
+                        "clock_divider": 1.0,
+                        "delay_send": 0.0,
+                        "filter_cutoff": 3000.0,
+                        "filter_type": "lowpass",
+                        "fx_send": 0.85,
+                        "mute": false,
+                        "name": "synth_snare",
+                        "pan": -0.2,
+                        "playback_direction": "forward",
+                        "reverb_send": 0.0,
+                        "solo": false,
+                        "steps": [
+                            {
+                                "active": true,
+                                "gate": 1.0,
+                                "micro_timing": 0.0,
+                                "note": "C2",
+                                "notes": [
+                                    "C2"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 0,
+                                "velocity": 0.6
+                            },
+                            {
+                                "active": true,
+                                "gate": 1.0,
+                                "micro_timing": 0.0,
+                                "note": "G#1",
+                                "notes": [
+                                    "G#1"
+                                ],
+                                "pitch_bend": 0.0,
+                                "probability": 1.0,
+                                "ratchet": 1,
+                                "step": 32,
+                                "velocity": 0.55
+                            }
+                        ],
+                        "track_length_steps": 64,
+                        "volume": 0.6
+                    }
+                }
+            }
+        }
+    },
+    "ui": {
+        "accent_color": "#00E5FF",
+        "background_color": "#050608",
+        "error_color": "#FF0055",
+        "surface_color": "#12161F",
+        "text_primary_color": "#FFFFFF",
+        "text_secondary_color": "#8A99AD",
+        "theme_mode": "auto"
+    }
+}

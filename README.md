@@ -35,6 +35,8 @@ The blueprint below outlines all supported keys, data types, allowed enumeration
 
 ```
 
+> Please check [/presets](./presets) directory for real-world showcase.
+
 ---
 
 ## Schema Properties Breakdown
