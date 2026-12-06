@@ -169,18 +169,29 @@ Configures real-time mathematical processing evaluated by the embedded **ExprTk*
 
 #### Standard Built-in DSP Environment Variables
 
-The runtime engine automatically injects the following variables into the processing environment:
+The runtime engine automatically injects the following variables and functions into the processing environment:
 
-| Variable | Type | Limits / Range | Description |
-| :------- | :--: | :------------: | :---------- |
+| Variable / Function | Type / Args | Limits / Range / Clamps | Description |
+| :------------------ | :---------: | :---------------------: | :---------- |
 | `x` | Audio | $[-1.0, 1.0]$ | Current input sample value. |
-| `out` | Audio | $[-1.0, 1.0]$ | Evaluated output sample value. |
-| `t` | Time | $\ge 0.0$ | Running elapsed time in seconds. |
+| `in` / `input` | Audio | $[-1.0, 1.0]$ | Aliases for current input sample value. |
+| `out` / `output` | Audio | $[-1.0, 1.0]$ | Evaluated output sample value. |
+| `t` / `time` | Time | $\ge 0.0$ | Running elapsed time in seconds. |
+| `dt` | Time | $> 0.0$ | Effective sample delta time in seconds ($1 / \text{effective sample rate}$). |
+| `sr` / `sampleRate` / `sample_rate` | Sample Rate | $> 0.0$ | Effective sample rate in Hz (including oversampling). |
+| `nyquist` | Frequency | $> 0.0$ | Nyquist frequency in Hz ($\text{sr} / 2$). |
+| `inv_sr` | Rate | $> 0.0$ | Inverse effective sample rate ($1 / \text{sr}$). |
+| `beat` | Transport | Unbounded | Musical beat position. |
+| `bar` | Transport | Unbounded | Musical bar position. |
+| `phase` | Transport | $[0.0, 1.0)$ | Beat phase position. |
+| `time_sig_num` / `ts_num` | Transport | $\ge 1$ | Time signature numerator. |
+| `time_sig_denom` / `ts_denom` | Transport | $\ge 1$ | Time signature denominator. |
 | `t_step` | Time | $\ge 0.0$ | Step-relative running time for synth voices. |
 | `K1` .. `K8` | Control | $[-100.0, 100.0]$ | Dynamic parameter values bound to UI controls. |
+| `M1` .. `M8` | Macro | $[0.0, 1.0]$ | Performance macro scene values. |
 | `note_freq` / `freq` | Pitch | $0.0 .. 20000.0$ | Pitch frequency in Hz. |
 | `seq_note` / `note` | Pitch | $0.0 .. 127.0$ | MIDI note number. |
-| `bpm` | Tempo | $40.0 .. 240.0$ | Sequencer tempo in BPM. |
+| `bpm` / `tempo` | Tempo | $40.0 .. 240.0$ | Sequencer tempo in BPM. |
 | `swing` | Groove | $0.0 .. 0.75$ | Global shuffle swing amount. |
 | `seq_step` / `step` | Sequence | $0 .. 127$ | Current sequence step index. |
 | `seq_gate` / `gate` | Sequence | $0.01 .. 1.0$ | Active step gate length fraction. |
@@ -189,31 +200,44 @@ The runtime engine automatically injects the following variables into the proces
 | `decay` | Envelope | $\ge 0.0001$s | Voice envelope decay time. |
 | `sustain` | Envelope | $0.0 .. 1.0$ | Voice envelope sustain level. |
 | `release` | Envelope | $\ge 0.0001$s | Voice envelope release time. |
-| `ch` | Channel | $0 .. (\text{numCh} - 1)$ | Current channel index. |
-| `numCh` | Channel | $1 .. 8$ | Total active audio channel count. |
+| `ch` / `channel` | Channel | $0 .. (\text{numCh} - 1)$ | Current channel index. |
+| `numCh` / `num_ch` | Channel | $1 .. 8$ | Total active audio channel count. |
+| `pan_pos` | Spatial | $[-1.0, 1.0]$ | Stereo/spatial pan position. |
 | `azimuth` | Spatial | $-180.0^\circ .. 180.0^\circ$ | Spatial panning azimuth angle. |
 | `elevation` | Spatial | $-90.0^\circ .. 90.0^\circ$ | Spatial elevation angle. |
 | `divergence` | Spatial | $0.0 .. 1.0$ | Spatial sound field divergence. |
-| `x1`, `x2` | Feedback | Unbounded | Previous input samples ($n-1, n-2$). |
-| `y1`, `y2` | Feedback | Unbounded | Previous output samples ($n-1, n-2$). |
-| `env` / `envelopeValue` | Modulator | $0.0 .. 1.0$ | Voice envelope generator state. |
+| `x1` / `prev_x`, `x2` | Feedback | Unbounded | Previous input samples ($n-1, n-2$). |
+| `y1` / `prev_y`, `y2` | Feedback | Unbounded | Previous output samples ($n-1, n-2$). |
+| `env` / `envelope` / `envelopeValue` | Modulator | $0.0 .. 1.0$ | Voice envelope generator state. |
 | `mod_wheel` / `modWheelValue` | Modulator | $0.0 .. 1.0$ | Host MIDI modulation wheel value. |
-| `pitch` / `pitchBendValue` | Modulator | $-1.0 .. 1.0$ | Host MIDI pitch bend value. |
+| `pitch` / `pitch_bend` / `pitchBendValue` | Modulator | $-1.0 .. 1.0$ | Host MIDI pitch bend value. |
 | `lfo_sine` / `lfoSine` | Modulator | $[-1.0, 1.0]$ | Engine LFO sine wave output. |
 | `lfo_tri` / `lfoTri` | Modulator | $[-1.0, 1.0]$ | Engine LFO triangle wave output. |
 | `lfo_saw` / `lfoSaw` | Modulator | $[-1.0, 1.0]$ | Engine LFO sawtooth wave output. |
 | `lfo_sqr` / `lfoSqr` | Modulator | $\{-1.0, 1.0\}$ | Engine LFO square wave output. |
+| `saw(phase)` | `1` arg | Phase in radians; output $[-1.0, 1.0]$ | Sawtooth wave generator ($0 \le \text{phase} < 2\pi$). |
+| `tri(phase)` | `1` arg | Phase in radians; output $[-1.0, 1.0]$ | Triangle wave generator ($0 \le \text{phase} < 2\pi$). |
+| `square(phase)` / `sqr_wave(phase)` | `1` arg | Phase in radians; output $\{-1.0, 1.0\}$ | Square wave generator ($0 \le \text{phase} < 2\pi$). |
+| `pulse(phase, duty)` | `2` args | Phase in rads; $0.01 \le \text{duty} \le 0.99$; output $\{-1.0, 1.0\}$ | Pulse wave generator with variable duty cycle. |
+| `noise()` | `0` args | Output $[-1.0, 1.0]$ | Uniform white noise generator. |
+| `wrap(val, min, max)` | `3` args | Any `val`; $\text{min} < \text{max}$; output $[\text{min}, \text{max}]$ | Wraps value within specified `min` and `max` limits. |
+| `lerp(a, b, t)` | `3` args | Clamped $0.0 \le t \le 1.0$; output $[a, b]$ | Linear interpolation between `a` and `b` by fraction `t`. |
+| `db2gain(db)` | `1` arg | Clamped $-144.0 \le \text{dB} \le +36.0$; output $[0.0, 63.09]$ | Converts decibel value to linear amplitude gain. |
+| `gain2db(gain)` | `1` arg | Floor at $1.0 \times 10^{-5}$; output $\ge -100.0\text{ dB}$ | Converts linear amplitude gain to decibels. |
+| `drive(x, k)` | `2` args | Clamped $0.0 \le k \le 100.0$; output $(-1.0, 1.0)$ | Hyperbolic saturation drive $\tanh(x \cdot (1 + k))$. |
+| `foldback(x, thresh)` | `2` args | Clamped $0.001 \le \text{thresh} \le 10.0$; output $[-\text{thresh}, \text{thresh}]$ | Wave-folding distortion above threshold limit. |
+| `fx_delay(x, delay_sec, feedback)` | `3` args | `delay_sec` clamped $0.00005..1.4$s; `feedback` clamped $-0.95..0.95$ | Smoothed delay line with feedback and Hermite interpolation. |
+| `fx_svf(x, freq_hz, q, mode)` | `4` args | `mode`: `0`=LP, `1`=HP, `2`=BP, `3`=Notch | State-variable filter per channel. |
+| `fx_env(x, attack_ms, release_ms)` | `3` args | `attack_ms` ($0.1..2000$ms), `release_ms` ($0.5..5000$ms) | Per-channel envelope follower. |
+| `fx_dc(x)` | `1` arg | Input `x` | Per-channel DC-blocking high-pass filter ($10\text{ Hz}$). |
+| `fx_sh(trig, val)` | `2` args | Trigger signal `trig`, value `val` | Per-channel sample-and-hold triggered on rising signal. |
+| `beats_to_sec(beats)` | `1` arg | `beats` count; BPM clamped $20.0..400.0$ | Converts beat count to seconds using current BPM. |
 | `PI` / `pi` | Constant | $3.14159265...$ | Archimedes' constant $\pi$. |
 | `TAU` / `tau` | Constant | $6.28318530...$ | Circle constant $2\pi$. |
+| `HALF_PI` | Constant | $1.57079632...$ | Half of $\pi$ ($\pi / 2$). |
 | `E` / `e` | Constant | $2.71828182...$ | Euler's number $e$. |
-| `CH_LEFT` | Constant | $0.0$ | Left audio channel index token. |
-| `CH_RIGHT` | Constant | $1.0$ | Right audio channel index token. |
-| `CH_CENTER` | Constant | $2.0$ | Center channel index token. |
-| `CH_LFE` | Constant | $3.0$ | Low-Frequency Effects channel token. |
-| `CH_LS` | Constant | $4.0$ | Left Surround channel index token. |
-| `CH_RS` | Constant | $5.0$ | Right Surround channel index token. |
-| `CH_BL` | Constant | $6.0$ | Back Left channel index token. |
-| `CH_BR` | Constant | $7.0$ | Back Right channel index token. |
+| `SQRT2` / `INV_SQRT2` | Constant | $1.41421356...$ / $0.70710678...$ | Square root of 2 and its reciprocal. |
+| `CH_LEFT` .. `CH_BR` | Constant | $0.0 .. 7.0$ | Surround channel index constants (`CH_LEFT`=0, `CH_RIGHT`=1, `CH_CENTER`=2, `CH_LFE`=3, `CH_LS`=4, `CH_RS`=5, `CH_BL`=6, `CH_BR`=7). |
 
 #### Built-in Waveform & DSP Functions
 
