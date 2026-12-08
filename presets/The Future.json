@@ -2,7 +2,7 @@
     "version": "1.1.0",
     "metadata": {
         "name": "The Future",
-        "author": "Pranav Pandey",
+        "author": "Modulate Studio",
         "category": "Background Score",
         "description": "An uninterrupted, hypnotic continuous cinematic soundscape. Uses sustained cello pads, pulsing ostinato basslines, overlapping organ-like arpeggios, and soaring lead melodies to eliminate all silence and create seamless forward motion.",
         "pack_id": "custom"
@@ -104,7 +104,7 @@
         "synths": {
             "synth_kick": {
                 "name": "Infinite Cinematic Sub Swell",
-                "sample_formula": "tanh(sin(2 * PI * (30 + 60 * exp(-t_step * 8)) * t_step) * (1.0 + K1 * 4.0)) * exp(-t_step * 1.5)",
+                "sample_formula": "(tanh(sin(2 * PI * (30 + 60 * exp(-t_step * 8)) * t_step) * (1.0 + K1 * 4.0)) * exp(-t_step * 1.5)) * (0.35 + 0.65 * K2) * (0.2 + 0.8 * K3)",
                 "block_formula": "",
                 "polyphony": 1,
                 "attack": 0.02,
@@ -117,7 +117,7 @@
             },
             "synth_lead": {
                 "name": "Organ / String Swell Arp",
-                "sample_formula": "(sin(2 * PI * note_freq * t_step) * 0.4 + saw(2 * PI * note_freq * t_step) * 0.3 + sin(2 * PI * note_freq * 2.0 * t_step) * 0.3) * (0.8 + 0.2 * sin(2 * PI * 5.0 * t)) * exp(-t_step * 0.8)",
+                "sample_formula": "((sin(2 * PI * note_freq * t_step) * 0.4 + saw(2 * PI * note_freq * t_step) * 0.3 + sin(2 * PI * note_freq * 2.0 * t_step) * 0.3) * (0.8 + 0.2 * sin(2 * PI * 5.0 * t)) * exp(-t_step * 0.8) + sin(2 * PI * note_freq * 1.5 * t_step) * 0.12 * K4 * exp(-t_step * 0.45)) * (0.2 + 0.8 * K3)",
                 "block_formula": "",
                 "polyphony": 6,
                 "attack": 0.03,
@@ -130,7 +130,7 @@
             },
             "synth_snare": {
                 "name": "Sustained Hybrid Drone / Resonator",
-                "sample_formula": "(sin(2 * PI * (65 + 15 * sin(2 * PI * 3.0 * t_step)) * t_step) * 0.6 + noise() * 0.4) * exp(-t_step * 2.0)",
+                "sample_formula": "((sin(2 * PI * (65 + 15 * sin(2 * PI * 3.0 * t_step)) * t_step) * 0.6 + noise() * (0.25 + 0.35 * K4)) * exp(-t_step * (2.2 - 0.8 * K4))) * (0.2 + 0.8 * K3)",
                 "block_formula": "",
                 "polyphony": 2,
                 "attack": 0.1,
