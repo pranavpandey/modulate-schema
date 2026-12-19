@@ -158,7 +158,7 @@ Top-level (`master_fx`) or nested (`groovebox.master_fx`) bus parameters for fin
 
 ### DSP Block (`dsp`)
 
-Configures real-time mathematical processing evaluated by the embedded **ExprTk** expression engine.
+Configures real-time mathematical processing evaluated by the embedded **ExprTk** expression engine (including standard math functions such as `sin`, `cos`, `tanh`, `exp`, `abs`, etc.).
 
 | Property | Type | Default | Limits | Description |
 | :------- | :--: | :-----: | :----: | :---------- |
@@ -167,9 +167,9 @@ Configures real-time mathematical processing evaluated by the embedded **ExprTk*
 | `buffer_size` | Integer | `512` | `16` .. `4096` | Processing block frame count. |
 | `oversampling` | Integer | `1` | `1` .. `16` | Oversampling factor. |
 
-#### Standard Built-in DSP Environment Variables
+#### Built-in Environment Variables & Functions
 
-The runtime engine automatically injects the following variables and functions into the processing environment:
+The runtime engine automatically injects the following variables, functions, and constants into the processing environment:
 
 | Variable / Function | Type / Args | Limits / Range / Clamps | Description |
 | :------------------ | :---------: | :---------------------: | :---------- |
@@ -238,24 +238,6 @@ The runtime engine automatically injects the following variables and functions i
 | `E` / `e` | Constant | $2.71828182...$ | Euler's number $e$. |
 | `SQRT2` / `INV_SQRT2` | Constant | $1.41421356...$ / $0.70710678...$ | Square root of 2 and its reciprocal. |
 | `CH_LEFT` .. `CH_BR` | Constant | $0.0 .. 7.0$ | Surround channel index constants (`CH_LEFT`=0, `CH_RIGHT`=1, `CH_CENTER`=2, `CH_LFE`=3, `CH_LS`=4, `CH_RS`=5, `CH_BL`=6, `CH_BR`=7). |
-
-#### Built-in Waveform & DSP Functions
-
-In addition to standard ExprTk mathematical functions (`sin`, `cos`, `tanh`, `exp`, `abs`, etc.), the compiler registers custom audio DSP functions:
-
-| Function | Arguments | Input Limits / Parameter Clamps | Output Range | Description |
-| :------- | :-------: | :-----------------------------: | :----------: | :---------- |
-| `saw(phase)` | `1` | Phase in radians | $[-1.0, 1.0]$ | Sawtooth wave generator ($0 \le \text{phase} < 2\pi$). |
-| `tri(phase)` | `1` | Phase in radians | $[-1.0, 1.0]$ | Triangle wave generator ($0 \le \text{phase} < 2\pi$). |
-| `square(phase)` / `sqr_wave(phase)` | `1` | Phase in radians | $\{-1.0, 1.0\}$ | Square wave generator ($0 \le \text{phase} < 2\pi$). |
-| `pulse(phase, duty)` | `2` | Phase in rads; $0.01 \le \text{duty} \le 0.99$ | $\{-1.0, 1.0\}$ | Pulse wave generator with variable duty cycle. |
-| `noise()` | `0` | None | $[-1.0, 1.0]$ | Uniform white noise generator. |
-| `wrap(val, min, max)` | `3` | Any `val`; $\text{min} < \text{max}$ | $[\text{min}, \text{max}]$ | Wraps value within specified `min` and `max` limits. |
-| `lerp(a, b, t)` | `3` | Clamped $0.0 \le t \le 1.0$ | $[a, b]$ | Linear interpolation between `a` and `b` by fraction `t`. |
-| `db2gain(db)` | `1` | Clamped $-144.0 \le \text{dB} \le +36.0$ | $[0.0, 63.09]$ | Converts decibel value to linear amplitude gain. |
-| `gain2db(gain)` | `1` | Floor at $1.0 \times 10^{-5}$ | $\ge -100.0 \text{ dB}$ | Converts linear amplitude gain to decibels. |
-| `drive(x, k)` | `2` | Clamped $0.0 \le k \le 100.0$ | $(-1.0, 1.0)$ | Hyperbolic saturation drive $\tanh(x \cdot (1 + k))$. |
-| `foldback(x, thresh)` | `2` | Clamped $0.001 \le \text{thresh} \le 10.0$ | $[-\text{thresh}, \text{thresh}]$ | Wave-folding distortion above threshold limit. |
 
 ---
 
