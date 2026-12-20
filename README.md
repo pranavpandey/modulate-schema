@@ -6,7 +6,7 @@
 [![Latest Release](https://img.shields.io/github/v/release/pranavpandey/modulate-schema?color=e75889&label=schema)](https://github.com/pranavpandey/modulate-schema/releases)
 [![Download](https://img.shields.io/badge/modulate-v1.1.0-e75889?style=flat&logo=gumroad&logoColor=82e1ca)](https://modulate.pranavpandey.com)
 
-The **Modulate Schema** is an open, declarative JSON specification for defining real-time DSP audio algorithms, dynamic control parameters, dynamic bindings, multi-track groovebox sequence patterns, and adaptive UI themes. It powers the Modulate Audio Engine, allowing creators and developers to build, distribute, and monetize customizable preset files (`.json`) or bundled preset packs (`.json` / `.modpack` / `.zip`) without writing C++ or compiling native binaries.
+The **Modulate Schema** is an open, declarative JSON specification for defining real-time DSP audio algorithms, dynamic control parameters, dynamic bindings, multi-track groovebox sequence patterns, and adaptive UI themes. It powers the Modulate Audio Engine, allowing creators and developers to build, distribute, and monetize customizable preset files (`.json`) or bundled preset packs (`.mod` / `.modpack` / `.zip`) without writing C++ or compiling native binaries.
 
 ---
 
